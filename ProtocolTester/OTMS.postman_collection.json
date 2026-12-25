@@ -1,0 +1,384 @@
+{
+  "info": {
+    "_postman_id": "ef2d3ffc-2c2a-418a-8d85-3f17f51b2600",
+    "name": "OTMS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "14007580"
+  },
+  "item": [
+    {
+      "name": "salud",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "nHtcSV9_UBgoMZBapk5nGeRSYEmzFuW5euIonWlviJ4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://10.147.17.40:8443/api/v1/salud",
+          "protocol": "https",
+          "host": [
+            "10",
+            "147",
+            "17",
+            "40"
+          ],
+          "port": "8443",
+          "path": [
+            "api",
+            "v1",
+            "salud"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "estado",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "nHtcSV9_UBgoMZBapk5nGeRSYEmzFuW5euIonWlviJ4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://10.147.17.40:8443/api/v1/estado",
+          "protocol": "https",
+          "host": [
+            "10",
+            "147",
+            "17",
+            "40"
+          ],
+          "port": "8443",
+          "path": [
+            "api",
+            "v1",
+            "estado"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "anfitrion",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "nHtcSV9_UBgoMZBapk5nGeRSYEmzFuW5euIonWlviJ4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://10.147.17.40:8443/api/v1/anfitrion",
+          "protocol": "https",
+          "host": [
+            "10",
+            "147",
+            "17",
+            "40"
+          ],
+          "port": "8443",
+          "path": [
+            "api",
+            "v1",
+            "anfitrion"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "vms",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "nHtcSV9_UBgoMZBapk5nGeRSYEmzFuW5euIonWlviJ4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://10.147.17.40:8443/api/v1/vms",
+          "protocol": "https",
+          "host": [
+            "10",
+            "147",
+            "17",
+            "40"
+          ],
+          "port": "8443",
+          "path": [
+            "api",
+            "v1",
+            "vms"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "volumes",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "nHtcSV9_UBgoMZBapk5nGeRSYEmzFuW5euIonWlviJ4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://10.147.17.40:8443/api/v1/volumenes",
+          "protocol": "https",
+          "host": [
+            "10",
+            "147",
+            "17",
+            "40"
+          ],
+          "port": "8443",
+          "path": [
+            "api",
+            "v1",
+            "volumenes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "checkpoints",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "nHtcSV9_UBgoMZBapk5nGeRSYEmzFuW5euIonWlviJ4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://10.147.17.40:8443/api/v1/checkpoints",
+          "protocol": "https",
+          "host": [
+            "10",
+            "147",
+            "17",
+            "40"
+          ],
+          "port": "8443",
+          "path": [
+            "api",
+            "v1",
+            "checkpoints"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "alarms",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "nHtcSV9_UBgoMZBapk5nGeRSYEmzFuW5euIonWlviJ4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://10.147.17.40:8443/api/v1/alarmas",
+          "protocol": "https",
+          "host": [
+            "10",
+            "147",
+            "17",
+            "40"
+          ],
+          "port": "8443",
+          "path": [
+            "api",
+            "v1",
+            "alarmas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "server",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "nHtcSV9_UBgoMZBapk5nGeRSYEmzFuW5euIonWlviJ4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://10.147.17.40:8443/api/v1/servidor",
+          "protocol": "https",
+          "host": [
+            "10",
+            "147",
+            "17",
+            "40"
+          ],
+          "port": "8443",
+          "path": [
+            "api",
+            "v1",
+            "servidor"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "history",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "nHtcSV9_UBgoMZBapk5nGeRSYEmzFuW5euIonWlviJ4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://10.147.17.40:8443/api/v1/historia",
+          "protocol": "https",
+          "host": [
+            "10",
+            "147",
+            "17",
+            "40"
+          ],
+          "port": "8443",
+          "path": [
+            "api",
+            "v1",
+            "historia"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "events",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "nHtcSV9_UBgoMZBapk5nGeRSYEmzFuW5euIonWlviJ4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://10.147.17.40:8443/api/v1/eventos",
+          "protocol": "https",
+          "host": [
+            "10",
+            "147",
+            "17",
+            "40"
+          ],
+          "port": "8443",
+          "path": [
+            "api",
+            "v1",
+            "eventos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "aim - health",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "STDAxPkZZl3N6x3uQLq_sACYAT-lWBO1kHe_hiO5m9o",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://10.147.17.248:8444/api/v1/health",
+          "protocol": "https",
+          "host": [
+            "10",
+            "147",
+            "17",
+            "248"
+          ],
+          "port": "8444",
+          "path": [
+            "api",
+            "v1",
+            "health"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

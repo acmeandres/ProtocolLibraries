@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net40</TargetFramework>
+    <RootNamespace>Axl.Base.IloSnmp</RootNamespace>
+    <AssemblyName>Axl.Base.IloSnmp</AssemblyName>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageId>Axl.Base.IloSnmp</PackageId>
+    <Version>1.0.5</Version>
+    <Authors>Axl</Authors>
+    <Description>Multi-vendor BMC hardware monitoring library (HPE iLO, Dell iDRAC, Lenovo XCC and Generic MIBs) via SNMP (v1/v2c/v3) with dynamic profiling and fallback.</Description>
+    <PackageOutputPath>c:\Users\Axl\Desktop\Projects\LocalNugetFeed</PackageOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Axl.Base.Common\Axl.Base.Common.csproj" />
+    <ProjectReference Include="..\Axl.Base.Snmp\Axl.Base.Snmp.csproj" />
+    <ProjectReference Include="..\Axl.Base.Snmp.Strategies\Axl.Base.Snmp.Strategies.csproj" />
+  </ItemGroup>
+</Project>

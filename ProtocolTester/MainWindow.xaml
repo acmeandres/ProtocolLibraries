@@ -1,0 +1,916 @@
+<Window x:Class="ProtocolTester.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Aura - Protocol Diagnostics &amp; Acquisition Tester"
+        Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource DarkBgBrush}"
+        Icon="auratrack.ico"
+        Closing="Window_Closing">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="270"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Header Bar -->
+        <Border Grid.Row="0" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,0,0,1" Padding="20,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="auratrack.ico" Width="26" Height="26" Margin="0,0,12,0"/>
+                    <StackPanel>
+                        <TextBlock Text="Aura" Foreground="{StaticResource AuraEmeraldBrush}" FontSize="15" FontWeight="Bold"/>
+                        <TextBlock Text="Protocol Acquisition &amp; Hardware Diagnostics Suite (.NET 4.7.2)" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="#102E33" BorderBrush="{StaticResource AuraEmeraldBrush}" BorderThickness="1" CornerRadius="12" Padding="10,3" Margin="0,0,10,0">
+                        <TextBlock x:Name="TxtStatusBadge" Text="● Ready for testing" Foreground="{StaticResource AuraEmeraldBrush}" FontSize="11" FontWeight="SemiBold"/>
+                    </Border>
+                    <Button Content="Clear Console" Style="{StaticResource GhostButton}" Click="BtnClearLog_Click" Padding="10,4"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Body: Tabs for each Protocol -->
+        <TabControl Grid.Row="1" Margin="16,10,16,10">
+            <!-- 1. ICMP PING -->
+            <TabItem Header="ICMP Ping">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,10,0,0">
+                        <Border Style="{StaticResource CardPanel}">
+                            <StackPanel>
+                                <TextBlock Text="ICMP Connectivity Diagnostics (Ping)" Style="{StaticResource SectionTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="140"/>
+                                        <ColumnDefinition Width="140"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Device ID" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtIcmpDeviceId" Style="{StaticResource FlatTextBox}" Text="icmp_device_01"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Target IP / Host" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtIcmpIp" Style="{StaticResource FlatTextBox}" Text="192.168.50.241"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                        <TextBlock Text="Timeout (ms)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtIcmpTimeout" Style="{StaticResource FlatTextBox}" Text="2000"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="3">
+                                        <TextBlock Text="Attempts" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtIcmpAttempts" Style="{StaticResource FlatTextBox}" Text="3"/>
+                                    </StackPanel>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                                    <Button x:Name="BtnRunIcmp" Content="Execute ICMP Ping" Style="{StaticResource PremiumButton}" Click="BtnRunIcmp_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 2. WMI -->
+            <TabItem Header="WMI Diagnostics">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,10,0,0">
+                        <Border Style="{StaticResource CardPanel}">
+                            <StackPanel>
+                                <TextBlock Text="Windows Management Instrumentation (WMI) Diagnostics" Style="{StaticResource SectionTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.5*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Target IP / Hostname" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtWmiIp" Style="{StaticResource FlatTextBox}" Text="127.0.0.1"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Username (Domain\User or User)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtWmiUser" Style="{StaticResource FlatTextBox}" Text=""/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                        <TextBlock Text="Password" Style="{StaticResource FormLabel}"/>
+                                        <Grid>
+                                            <PasswordBox x:Name="TxtWmiPassword" Style="{StaticResource FlatPasswordBox}" Padding="8,6,28,6"/>
+                                            <TextBox x:Name="TxtWmiPasswordVisible" Style="{StaticResource FlatTextBox}" Padding="8,6,28,6" Visibility="Collapsed"/>
+                                            <Button x:Name="BtnToggleWmiPass" Content="👁" Style="{StaticResource EyeToggleButton}"
+                                                    HorizontalAlignment="Right" Width="26" Height="26" Margin="0,0,2,0"
+                                                    ToolTip="Show / Hide Password" Click="BtnTogglePassword_Click" Tag="Wmi"/>
+                                        </Grid>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="3">
+                                        <TextBlock Text="WMI Port (0=Default/Local, 135=RPC)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtWmiPort" Style="{StaticResource FlatTextBox}" Text="0"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Namespace" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtWmiNamespace" Style="{StaticResource FlatTextBox}" Text="root\cimv2"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Preset Query" Style="{StaticResource FormLabel}"/>
+                                        <ComboBox x:Name="CmbWmiPreset" Style="{StaticResource FlatComboBox}" SelectionChanged="CmbWmiPreset_SelectionChanged">
+                                            <ComboBoxItem Content="Operating System (Win32_OperatingSystem)" IsSelected="True"/>
+                                            <ComboBoxItem Content="Processor Info (Win32_Processor)"/>
+                                            <ComboBoxItem Content="Logical Disks (Win32_LogicalDisk)"/>
+                                            <ComboBoxItem Content="Physical Memory (Win32_PhysicalMemory)"/>
+                                            <ComboBoxItem Content="Running Services (Win32_Service)"/>
+                                            <ComboBoxItem Content="Custom Query"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="WQL Query" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtWmiQuery" Style="{StaticResource FlatTextBox}" Text="SELECT Caption, Version, FreePhysicalMemory, TotalVisibleMemorySize FROM Win32_OperatingSystem"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                                    <Button x:Name="BtnRunWmi" Content="Execute WMI Query" Style="{StaticResource PremiumButton}" Click="BtnRunWmi_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 3. SNMP v1, v2c, v3 -->
+            <TabItem Header="SNMP (v1 / v2c / v3)">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,10,0,0">
+                        <Border Style="{StaticResource CardPanel}">
+                            <StackPanel>
+                                <TextBlock Text="SNMP Protocol Acquisition (v1, v2c, v3)" Style="{StaticResource SectionTitle}"/>
+                                
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="130"/>
+                                        <ColumnDefinition Width="130"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Device ID" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtSnmpDeviceId" Style="{StaticResource FlatTextBox}" Text="switch_core"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Device IP" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtSnmpIp" Style="{StaticResource FlatTextBox}" Text="192.168.50.241"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                        <TextBlock Text="Port" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtSnmpPort" Style="{StaticResource FlatTextBox}" Text="161"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="3" Margin="0,0,10,0">
+                                        <TextBlock Text="SNMP Version" Style="{StaticResource FormLabel}"/>
+                                        <ComboBox x:Name="CmbSnmpVersion" Style="{StaticResource FlatComboBox}" SelectionChanged="CmbSnmpVersion_SelectionChanged">
+                                            <ComboBoxItem Content="SNMP v1 (1)"/>
+                                            <ComboBoxItem Content="SNMP v2c (2)"/>
+                                            <ComboBoxItem Content="SNMP v3 (3)" IsSelected="True"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="Operation" Style="{StaticResource FormLabel}"/>
+                                        <ComboBox x:Name="CmbSnmpOperation" Style="{StaticResource FlatComboBox}">
+                                            <ComboBoxItem Content="GET (OIDs List)" IsSelected="True"/>
+                                            <ComboBoxItem Content="WALK (Subtree)"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- v1 / v2c parameters -->
+                                <Grid x:Name="GridSnmpV1V2" Margin="0,12,0,0" Visibility="Collapsed">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Community String (v1 / v2c)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtSnmpCommunity" Style="{StaticResource FlatTextBox}" Text="public"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- v3 parameters -->
+                                <Grid x:Name="GridSnmpV3" Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="v3 Username" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtSnmpUser" Style="{StaticResource FlatTextBox}" Text="axl"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Auth Password" Style="{StaticResource FormLabel}"/>
+                                        <Grid>
+                                            <PasswordBox x:Name="TxtSnmpAuthPass" Style="{StaticResource FlatPasswordBox}" Padding="8,6,28,6"/>
+                                            <TextBox x:Name="TxtSnmpAuthPassVisible" Style="{StaticResource FlatTextBox}" Padding="8,6,28,6" Visibility="Collapsed"/>
+                                            <Button x:Name="BtnToggleSnmpAuthPass" Content="👁" Style="{StaticResource EyeToggleButton}"
+                                                    HorizontalAlignment="Right" Width="26" Height="26" Margin="0,0,2,0"
+                                                    ToolTip="Show / Hide Password" Click="BtnTogglePassword_Click" Tag="SnmpAuth"/>
+                                        </Grid>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                        <TextBlock Text="Priv Password" Style="{StaticResource FormLabel}"/>
+                                        <Grid>
+                                            <PasswordBox x:Name="TxtSnmpPrivPass" Style="{StaticResource FlatPasswordBox}" Padding="8,6,28,6"/>
+                                            <TextBox x:Name="TxtSnmpPrivPassVisible" Style="{StaticResource FlatTextBox}" Padding="8,6,28,6" Visibility="Collapsed"/>
+                                            <Button x:Name="BtnToggleSnmpPrivPass" Content="👁" Style="{StaticResource EyeToggleButton}"
+                                                    HorizontalAlignment="Right" Width="26" Height="26" Margin="0,0,2,0"
+                                                    ToolTip="Show / Hide Password" Click="BtnTogglePassword_Click" Tag="SnmpPriv"/>
+                                        </Grid>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="3" Margin="0,0,10,0">
+                                        <TextBlock Text="Auth Protocol" Style="{StaticResource FormLabel}"/>
+                                        <ComboBox x:Name="CmbSnmpAuthProto" Style="{StaticResource FlatComboBox}">
+                                            <ComboBoxItem Content="SHA1" IsSelected="True"/>
+                                            <ComboBoxItem Content="MD5"/>
+                                            <ComboBoxItem Content="SHA256"/>
+                                            <ComboBoxItem Content="SHA384"/>
+                                            <ComboBoxItem Content="SHA512"/>
+                                            <ComboBoxItem Content="None"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4" Margin="0,0,10,0">
+                                        <TextBlock Text="Priv Protocol" Style="{StaticResource FormLabel}"/>
+                                        <ComboBox x:Name="CmbSnmpPrivProto" Style="{StaticResource FlatComboBox}">
+                                            <ComboBoxItem Content="AES128" IsSelected="True"/>
+                                            <ComboBoxItem Content="DES"/>
+                                            <ComboBoxItem Content="AES192"/>
+                                            <ComboBoxItem Content="AES256"/>
+                                            <ComboBoxItem Content="None"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="5">
+                                        <TextBlock Text="Context Name" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtSnmpContext" Style="{StaticResource FlatTextBox}" Text="EPSON"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="140"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="OIDs (comma-separated for GET, or root OID for WALK)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtSnmpOids" Style="{StaticResource FlatTextBox}" Text="1.3.6.1.2.1.1.1.0, 1.3.6.1.2.1.1.3.0, 1.3.6.1.2.1.1.5.0"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="Timeout (ms)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtSnmpTimeout" Style="{StaticResource FlatTextBox}" Text="3000"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                                    <Button x:Name="BtnRunSnmp" Content="Execute SNMP Query" Style="{StaticResource PremiumButton}" Click="BtnRunSnmp_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 4. iLO by Redfish -->
+            <TabItem Header="iLO (Redfish REST)">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,10,0,0">
+                        <Border Style="{StaticResource CardPanel}">
+                            <StackPanel>
+                                <TextBlock Text="HPE iLO / Server BMC Telemetry Acquisition (Redfish REST API)" Style="{StaticResource SectionTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="iLO IP / FQDN" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtIloRedfishIp" Style="{StaticResource FlatTextBox}" Text="192.168.50.240"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Redfish Username" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtIloRedfishUser" Style="{StaticResource FlatTextBox}" Text="Administrator"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Redfish Password" Style="{StaticResource FormLabel}"/>
+                                        <Grid>
+                                            <PasswordBox x:Name="TxtIloRedfishPassword" Style="{StaticResource FlatPasswordBox}" Padding="8,6,28,6"/>
+                                            <TextBox x:Name="TxtIloRedfishPasswordVisible" Style="{StaticResource FlatTextBox}" Padding="8,6,28,6" Visibility="Collapsed"/>
+                                            <Button x:Name="BtnToggleIloRedfishPass" Content="👁" Style="{StaticResource EyeToggleButton}"
+                                                    HorizontalAlignment="Right" Width="26" Height="26" Margin="0,0,2,0"
+                                                    ToolTip="Show / Hide Password" Click="BtnTogglePassword_Click" Tag="IloRedfish"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="* Queries standard HTTPS Redfish endpoints (/redfish/v1/Chassis, /Systems) to capture hardware telemetry, health rollups, temperatures, and fans." 
+                                           Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,8,0,0"/>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                                    <Button x:Name="BtnRunIloRedfish" Content="Retrieve Redfish Metrics" Style="{StaticResource PremiumButton}" Click="BtnRunIloRedfish_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 5. iLO by SNMP -->
+            <TabItem Header="iLO (SNMP)">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,10,0,0">
+                        <Border Style="{StaticResource CardPanel}">
+                            <StackPanel>
+                                <TextBlock Text="HPE iLO / BMC Hardware Metrics via SNMP (HPE, Dell iDRAC, Lenovo)" Style="{StaticResource SectionTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="110"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Device ID" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtIloSnmpDeviceId" Style="{StaticResource FlatTextBox}" Text="ilo_server_01"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="iLO IP" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtIloSnmpIp" Style="{StaticResource FlatTextBox}" Text="192.168.50.241"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                        <TextBlock Text="Port" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtIloSnmpPort" Style="{StaticResource FlatTextBox}" Text="161"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="3">
+                                        <TextBlock Text="Version" Style="{StaticResource FormLabel}"/>
+                                        <ComboBox x:Name="CmbIloSnmpVersion" Style="{StaticResource FlatComboBox}">
+                                            <ComboBoxItem Content="v1 (1)"/>
+                                            <ComboBoxItem Content="v2c (2)"/>
+                                            <ComboBoxItem Content="v3 (3)" IsSelected="True"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Username (v3)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtIloSnmpUser" Style="{StaticResource FlatTextBox}" Text="axl"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Auth Password (v3)" Style="{StaticResource FormLabel}"/>
+                                        <Grid>
+                                            <PasswordBox x:Name="TxtIloSnmpAuthPass" Style="{StaticResource FlatPasswordBox}" Padding="8,6,28,6"/>
+                                            <TextBox x:Name="TxtIloSnmpAuthPassVisible" Style="{StaticResource FlatTextBox}" Padding="8,6,28,6" Visibility="Collapsed"/>
+                                            <Button x:Name="BtnToggleIloSnmpAuthPass" Content="👁" Style="{StaticResource EyeToggleButton}"
+                                                    HorizontalAlignment="Right" Width="26" Height="26" Margin="0,0,2,0"
+                                                    ToolTip="Show / Hide Password" Click="BtnTogglePassword_Click" Tag="IloSnmpAuth"/>
+                                        </Grid>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                        <TextBlock Text="Priv Password (v3)" Style="{StaticResource FormLabel}"/>
+                                        <Grid>
+                                            <PasswordBox x:Name="TxtIloSnmpPrivPass" Style="{StaticResource FlatPasswordBox}" Padding="8,6,28,6"/>
+                                            <TextBox x:Name="TxtIloSnmpPrivPassVisible" Style="{StaticResource FlatTextBox}" Padding="8,6,28,6" Visibility="Collapsed"/>
+                                            <Button x:Name="BtnToggleIloSnmpPrivPass" Content="👁" Style="{StaticResource EyeToggleButton}"
+                                                    HorizontalAlignment="Right" Width="26" Height="26" Margin="0,0,2,0"
+                                                    ToolTip="Show / Hide Password" Click="BtnTogglePassword_Click" Tag="IloSnmpPriv"/>
+                                        </Grid>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="3">
+                                        <TextBlock Text="Community (v1/v2c)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtIloSnmpCommunity" Style="{StaticResource FlatTextBox}" Text="public"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Context Name (v3)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtIloSnmpContext" Style="{StaticResource FlatTextBox}" Text=""/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Auth Proto" Style="{StaticResource FormLabel}"/>
+                                        <ComboBox x:Name="CmbIloSnmpAuthProto" Style="{StaticResource FlatComboBox}">
+                                            <ComboBoxItem Content="SHA1" IsSelected="True"/>
+                                            <ComboBoxItem Content="MD5"/>
+                                            <ComboBoxItem Content="SHA256"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                        <TextBlock Text="Priv Proto" Style="{StaticResource FormLabel}"/>
+                                        <ComboBox x:Name="CmbIloSnmpPrivProto" Style="{StaticResource FlatComboBox}">
+                                            <ComboBoxItem Content="AES128" IsSelected="True"/>
+                                            <ComboBoxItem Content="DES"/>
+                                            <ComboBoxItem Content="AES256"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="3">
+                                        <TextBlock Text="Timeout (ms)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtIloSnmpTimeout" Style="{StaticResource FlatTextBox}" Text="3000"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                                    <Button x:Name="BtnRunIloSnmp" Content="Retrieve iLO SNMP Metrics" Style="{StaticResource PremiumButton}" Click="BtnRunIloSnmp_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 6. OPC UA -->
+            <TabItem Header="OPC UA">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,10,0,0">
+                        <Border Style="{StaticResource CardPanel}">
+                            <StackPanel>
+                                <TextBlock Text="OPC Unified Architecture (OPC UA) Data Acquisition" Style="{StaticResource SectionTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="100"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Endpoint URL (e.g. opc.tcp://192.168.1.100:4840)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtOpcUaEndpoint" Style="{StaticResource FlatTextBox}" Text="opc.tcp://localhost:4840"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Username (Optional)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtOpcUaUser" Style="{StaticResource FlatTextBox}" Text=""/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                        <TextBlock Text="Password" Style="{StaticResource FormLabel}"/>
+                                        <Grid>
+                                            <PasswordBox x:Name="TxtOpcUaPassword" Style="{StaticResource FlatPasswordBox}" Padding="8,6,28,6"/>
+                                            <TextBox x:Name="TxtOpcUaPasswordVisible" Style="{StaticResource FlatTextBox}" Padding="8,6,28,6" Visibility="Collapsed"/>
+                                            <Button x:Name="BtnToggleOpcUaPass" Content="👁" Style="{StaticResource EyeToggleButton}"
+                                                    HorizontalAlignment="Right" Width="26" Height="26" Margin="0,0,2,0"
+                                                    ToolTip="Show / Hide Password" Click="BtnTogglePassword_Click" Tag="OpcUa"/>
+                                        </Grid>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="3">
+                                        <TextBlock Text="Timeout (ms)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtOpcUaTimeout" Style="{StaticResource FlatTextBox}" Text="5000"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Node IDs to read (one per line or separated by comma ',', e.g.: ns=3;i=1007, ns=3;i=1002)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtOpcUaNodes" Style="{StaticResource FlatTextBox}" Height="50" AcceptsReturn="True" Text="ns=3;i=1007, ns=3;i=1002, ns=3;i=1006"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                                    <Button x:Name="BtnBrowseOpcUa" Content="Browse Root Nodes" Style="{StaticResource GhostButton}" Margin="0,0,10,0" Click="BtnBrowseOpcUa_Click"/>
+                                    <Button x:Name="BtnRunOpcUa" Content="Read OPC UA Nodes" Style="{StaticResource PremiumButton}" Click="BtnRunOpcUa_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 7. OPC DA -->
+            <TabItem Header="OPC DA">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,10,0,0">
+                        <Border Style="{StaticResource CardPanel}">
+                            <StackPanel>
+                                <TextBlock Text="Industrial OPC Classic DA (Data Access) Acquisition" Style="{StaticResource SectionTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="1.5*"/>
+                                        <ColumnDefinition Width="90"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Device ID" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtOpcDaDeviceId" Style="{StaticResource FlatTextBox}" Text="opc_da_node_01"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Server IP / Host" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtOpcDaIp" Style="{StaticResource FlatTextBox}" Text="127.0.0.1"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                        <TextBlock Text="OPC DA Server ProgID (e.g. Graybox.Simulator.1)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtOpcDaServerName" Style="{StaticResource FlatTextBox}" Text="Graybox.Simulator.1"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="3">
+                                        <TextBlock Text="Retries" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtOpcDaRetry" Style="{StaticResource FlatTextBox}" Text="1"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="OPC DA Items / Tags (format: TagAlias=ItemName, one per line or comma-separated)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtOpcDaItems" Style="{StaticResource FlatTextBox}" Height="50" AcceptsReturn="True" Text="Tag1=numeric.random.double&#x0a;Tag2=numeric.saw.double"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                                    <Button x:Name="BtnRunOpcDa" Content="Read OPC DA Tags" Style="{StaticResource PremiumButton}" Click="BtnRunOpcDa_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 8. REST API (GET & ApiKey / Bearer Token) -->
+            <TabItem Header="REST API (GET)">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,10,0,0">
+                        <Border Style="{StaticResource CardPanel}">
+                            <StackPanel>
+                                <TextBlock Text="REST API Endpoints Tester (Bearer Token / ApiKey Auth)" Style="{StaticResource SectionTitle}"/>
+                                
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Preset Endpoint (OTMS Collection)" Style="{StaticResource FormLabel}"/>
+                                        <ComboBox x:Name="CmbRestPreset" Style="{StaticResource FlatComboBox}" SelectionChanged="CmbRestPreset_SelectionChanged">
+                                            <ComboBoxItem Content="salud - https://10.147.17.40:8443/api/v1/salud" IsSelected="True"/>
+                                            <ComboBoxItem Content="estado - https://10.147.17.40:8443/api/v1/estado"/>
+                                            <ComboBoxItem Content="anfitrion - https://10.147.17.40:8443/api/v1/anfitrion"/>
+                                            <ComboBoxItem Content="vms - https://10.147.17.40:8443/api/v1/vms"/>
+                                            <ComboBoxItem Content="volumes - https://10.147.17.40:8443/api/v1/volumenes"/>
+                                            <ComboBoxItem Content="checkpoints - https://10.147.17.40:8443/api/v1/checkpoints"/>
+                                            <ComboBoxItem Content="alarms - https://10.147.17.40:8443/api/v1/alarmas"/>
+                                            <ComboBoxItem Content="server - https://10.147.17.40:8443/api/v1/servidor"/>
+                                            <ComboBoxItem Content="history - https://10.147.17.40:8443/api/v1/historia"/>
+                                            <ComboBoxItem Content="events - https://10.147.17.40:8443/api/v1/eventos"/>
+                                            <ComboBoxItem Content="aim health - https://10.147.17.248:8444/api/v1/health"/>
+                                            <ComboBoxItem Content="Custom URL"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="Authentication Mode" Style="{StaticResource FormLabel}"/>
+                                        <ComboBox x:Name="CmbRestAuthType" Style="{StaticResource FlatComboBox}">
+                                            <ComboBoxItem Content="Bearer Token (Authorization: Bearer &lt;Token&gt;)" IsSelected="True"/>
+                                            <ComboBoxItem Content="API Key Header (X-API-KEY: &lt;Key&gt;)"/>
+                                            <ComboBoxItem Content="API Key Header (ApiKey: &lt;Key&gt;)"/>
+                                            <ComboBoxItem Content="None / Public"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="1.5*"/>
+                                        <ColumnDefinition Width="100"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="GET Request URL" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtRestUrl" Style="{StaticResource FlatTextBox}" Text="https://10.147.17.40:8443/api/v1/salud"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="API Key / Bearer Token" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtRestToken" Style="{StaticResource FlatTextBox}" Text="nHtcSV9_UBgoMZBapk5nGeRSYEmzFuW5euIonWlviJ4"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Timeout (ms)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtRestTimeout" Style="{StaticResource FlatTextBox}" Text="5000"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                                    <Button x:Name="BtnRunRest" Content="Send GET Request" Style="{StaticResource PremiumButton}" Click="BtnRunRest_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 9. MQTT BROKER TEST -->
+            <TabItem Header="MQTT Broker">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,10,0,0">
+                        <Border Style="{StaticResource CardPanel}">
+                            <StackPanel>
+                                <TextBlock Text="MQTT Broker Connectivity &amp; Messaging Diagnostics" Style="{StaticResource SectionTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="160"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Broker Host / IP" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtMqttHost" Style="{StaticResource FlatTextBox}" Text="10.147.17.18"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Port" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtMqttPort" Style="{StaticResource FlatTextBox}" Text="1883"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                        <TextBlock Text="Client ID" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtMqttClientId" Style="{StaticResource FlatTextBox}" Text="AuraTesterClient"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="3" VerticalAlignment="Bottom" Margin="0,0,0,6">
+                                        <CheckBox x:Name="ChkMqttUseTls" Content="Use TLS/SSL" Foreground="{StaticResource TextPrimaryBrush}" FontSize="12"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="120"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Username" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtMqttUser" Style="{StaticResource FlatTextBox}" Text="otms-mqtt"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Password" Style="{StaticResource FormLabel}"/>
+                                        <Grid>
+                                            <PasswordBox x:Name="TxtMqttPassword" Style="{StaticResource FlatPasswordBox}" Padding="8,6,28,6"/>
+                                            <TextBox x:Name="TxtMqttPasswordVisible" Style="{StaticResource FlatTextBox}" Padding="8,6,28,6" Visibility="Collapsed"/>
+                                            <Button x:Name="BtnToggleMqttPass" Content="👁" Style="{StaticResource EyeToggleButton}"
+                                                    HorizontalAlignment="Right" Width="26" Height="26" Margin="0,0,2,0"
+                                                    ToolTip="Show / Hide Password" Click="BtnTogglePassword_Click" Tag="Mqtt"/>
+                                        </Grid>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                        <TextBlock Text="Test Topic" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtMqttTopic" Style="{StaticResource FlatTextBox}" Text="aura/diagnostics/ping"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="3">
+                                        <TextBlock Text="QoS Level" Style="{StaticResource FormLabel}"/>
+                                        <ComboBox x:Name="CmbMqttQos" Style="{StaticResource FlatComboBox}" SelectedIndex="1">
+                                            <ComboBoxItem Content="0 - AtMostOnce"/>
+                                            <ComboBoxItem Content="1 - AtLeastOnce"/>
+                                            <ComboBoxItem Content="2 - ExactlyOnce"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Margin="0,10,0,0">
+                                    <TextBlock Text="Publish Payload (JSON / Message)" Style="{StaticResource FormLabel}"/>
+                                    <TextBox x:Name="TxtMqttPayload" Style="{StaticResource FlatTextBox}" Text="{}{'status': 'online', 'source': 'AuraProtocolTester', 'test': true}" Height="50" AcceptsReturn="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                                    <Button x:Name="BtnRunMqtt" Content="Test Connection &amp; Publish" Style="{StaticResource PremiumButton}" Click="BtnRunMqtt_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 10. WONDERWARE / AVEVA HISTORIAN -->
+            <TabItem Header="AVEVA Historian">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,10,0,0">
+                        <Border Style="{StaticResource CardPanel}">
+                            <StackPanel>
+                                <TextBlock Text="Wonderware / AVEVA Historian (Runtime DB &amp; Live Tags)" Style="{StaticResource SectionTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="180"/>
+                                        <ColumnDefinition Width="140"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Server / Instance (SQL Server / WW Runtime)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtHistorianServer" Style="{StaticResource FlatTextBox}" Text="127.0.0.1\HISTORIAN"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Database" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtHistorianDatabase" Style="{StaticResource FlatTextBox}" Text="Runtime"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Timeout (s)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtHistorianTimeout" Style="{StaticResource FlatTextBox}" Text="15"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Username" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtHistorianUser" Style="{StaticResource FlatTextBox}" Text="sa"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Password" Style="{StaticResource FormLabel}"/>
+                                        <Grid>
+                                            <PasswordBox x:Name="TxtHistorianPassword" Style="{StaticResource FlatPasswordBox}" Padding="8,6,28,6"/>
+                                            <TextBox x:Name="TxtHistorianPasswordVisible" Style="{StaticResource FlatTextBox}" Padding="8,6,28,6" Visibility="Collapsed"/>
+                                            <Button x:Name="BtnToggleHistorianPass" Content="👁" Style="{StaticResource EyeToggleButton}"
+                                                    HorizontalAlignment="Right" Width="26" Height="26" Margin="0,0,2,0"
+                                                    ToolTip="Show / Hide Password" Click="BtnTogglePassword_Click" Tag="Historian"/>
+                                        </Grid>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Bottom" Margin="0,0,0,6">
+                                        <CheckBox x:Name="ChkHistorianIntegrated" Content="Windows Auth (SSPI)" Foreground="{StaticResource TextPrimaryBrush}" FontSize="12"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Margin="0,10,0,0">
+                                    <TextBlock Text="Tag Names to Query (Comma or Line Separated)" Style="{StaticResource FormLabel}"/>
+                                    <TextBox x:Name="TxtHistorianTags" Style="{StaticResource FlatTextBox}" Text="SysTimeSec, SysTimeMin, SysPulse1Sec" Height="50" AcceptsReturn="True"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                                    <Button x:Name="BtnRunHistorian" Content="Query Live Tags" Style="{StaticResource PremiumButton}" Click="BtnRunHistorian_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 11. TRELLIX / MCAFEE ePO -->
+            <TabItem Header="Trellix ePO">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,10,0,0">
+                        <Border Style="{StaticResource CardPanel}">
+                            <StackPanel>
+                                <TextBlock Text="Trellix / McAfee ePolicy Orchestrator (ePO Database Diagnostics)" Style="{StaticResource SectionTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="180"/>
+                                        <ColumnDefinition Width="140"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="SQL Server / Instance" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtEpoServer" Style="{StaticResource FlatTextBox}" Text="127.0.0.1\EPOSERVER"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="ePO Database" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtEpoDatabase" Style="{StaticResource FlatTextBox}" Text="ePO_SERVER"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Timeout (s)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtEpoTimeout" Style="{StaticResource FlatTextBox}" Text="15"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Username" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtEpoUser" Style="{StaticResource FlatTextBox}" Text="sa"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Password" Style="{StaticResource FormLabel}"/>
+                                        <Grid>
+                                            <PasswordBox x:Name="TxtEpoPassword" Style="{StaticResource FlatPasswordBox}" Padding="8,6,28,6"/>
+                                            <TextBox x:Name="TxtEpoPasswordVisible" Style="{StaticResource FlatTextBox}" Padding="8,6,28,6" Visibility="Collapsed"/>
+                                            <Button x:Name="BtnToggleEpoPass" Content="👁" Style="{StaticResource EyeToggleButton}"
+                                                    HorizontalAlignment="Right" Width="26" Height="26" Margin="0,0,2,0"
+                                                    ToolTip="Show / Hide Password" Click="BtnTogglePassword_Click" Tag="Epo"/>
+                                        </Grid>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Bottom" Margin="0,0,0,6">
+                                        <CheckBox x:Name="ChkEpoIntegrated" Content="Windows Auth (SSPI)" Foreground="{StaticResource TextPrimaryBrush}" FontSize="12"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Diagnostic Query Operation" Style="{StaticResource FormLabel}"/>
+                                        <ComboBox x:Name="CmbEpoOperation" Style="{StaticResource FlatComboBox}" SelectedIndex="0">
+                                            <ComboBoxItem Content="1. Test Connection (Ping DB)"/>
+                                            <ComboBoxItem Content="2. Equipment Counts (Total Managed, Windows, With AV)"/>
+                                            <ComboBoxItem Content="3. Antivirus Products / DAT Signatures"/>
+                                            <ComboBoxItem Content="4. Nodes Without Antivirus"/>
+                                            <ComboBoxItem Content="5. Policy Compliance Summary"/>
+                                            <ComboBoxItem Content="6. Unenforced Policies Details"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                                    <Button x:Name="BtnRunEpo" Content="Execute ePO Diagnostics" Style="{StaticResource PremiumButton}" Click="BtnRunEpo_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <!-- Bottom Diagnostics Console & Results -->
+        <Border Grid.Row="2" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,1,0,0" Padding="16,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Diagnostic Results &amp; Execution Output" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13" FontWeight="Bold"/>
+                        <TextBlock x:Name="TxtExecutionTime" Text="" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                        
+                        <CheckBox x:Name="ChkContinuousPolling" Content="Loop / Monitor" Foreground="{StaticResource TextPrimaryBrush}" FontSize="11" VerticalAlignment="Center" Margin="16,0,6,0"/>
+                        <TextBlock Text="Interval (s):" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                        <TextBox x:Name="TxtPollingInterval" Style="{StaticResource FlatTextBox}" Width="45" Padding="4,2" Text="5" Margin="0,0,10,0"/>
+                        <Button x:Name="BtnStopExecution" Content="⏹ Stop" Style="{StaticResource DangerButton}" IsEnabled="False" Click="BtnStopExecution_Click" Margin="0,0,8,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Filter:" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBox x:Name="TxtFilterConsole" Style="{StaticResource FlatTextBox}" Width="150" Padding="6,3" Margin="0,0,10,0" TextChanged="TxtFilterConsole_TextChanged"/>
+                        <Button Content="Export File" Style="{StaticResource GhostButton}" Click="BtnExportLog_Click" Padding="10,3" Margin="0,0,6,0"/>
+                        <Button Content="Copy Output" Style="{StaticResource GhostButton}" Click="BtnCopyLog_Click" Padding="10,3"/>
+                    </StackPanel>
+                </Grid>
+                <TextBox Grid.Row="1" x:Name="TxtConsoleOutput"
+                         Background="{StaticResource DarkBgBrush}"
+                         Foreground="#7EE787"
+                         FontFamily="Consolas, Cascadia Code, Courier New"
+                         FontSize="12"
+                         Padding="12"
+                         BorderBrush="{StaticResource CardBorderBrush}"
+                         BorderThickness="1"
+                         IsReadOnly="True"
+                         VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Auto"/>
+            </Grid>
+        </Border>
+
+        <!-- Footer Bar -->
+        <Border Grid.Row="3" Background="#141414" Padding="16,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="AuditBase Ecosystem • Aura Protocol Acquisition Tester" Foreground="{StaticResource TextMutedBrush}" FontSize="11"/>
+                <TextBlock Grid.Column="1" Text="Target Framework: .NET 4.7.2 (x86/x64)" Foreground="{StaticResource TextMutedBrush}" FontSize="11"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

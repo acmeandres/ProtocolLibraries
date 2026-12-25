@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>ProtocolTester</RootNamespace>
+    <AssemblyName>ProtocolTester</AssemblyName>
+    <ApplicationIcon>auratrack.ico</ApplicationIcon>
+
+    <!-- Versioning -->
+    <Version>1.2.1</Version>
+    <AssemblyVersion>1.2.1.0</AssemblyVersion>
+    <FileVersion>1.2.1.0</FileVersion>
+    <InformationalVersion>1.2.1</InformationalVersion>
+    <Product>Protocol Tester</Product>
+    <Company>Aura</Company>
+    <Description>Multi-protocol testing and diagnostics tool (SNMP, iLO, OPC DA/UA, ICMP, WMI, REST API, MQTT, Historian, ePO)</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="auratrack.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Axl.Base.Common\Axl.Base.Common.csproj" />
+    <ProjectReference Include="..\Axl.Base.Icmp\Axl.Base.Icmp.csproj" />
+    <ProjectReference Include="..\Axl.Base.Ilo\Axl.Base.Ilo.csproj" />
+    <ProjectReference Include="..\Axl.Base.IloSnmp\Axl.Base.IloSnmp.csproj" />
+    <ProjectReference Include="..\Axl.Base.OpcDa\Axl.Base.OpcDa.csproj" />
+    <ProjectReference Include="..\Axl.Base.OpcUa\Axl.Base.OpcUa.csproj" />
+    <ProjectReference Include="..\Axl.Base.Snmp\Axl.Base.Snmp.csproj" />
+    <ProjectReference Include="..\Axl.Base.Wmi\Axl.Base.Wmi.csproj" />
+    <ProjectReference Include="..\Axl.Base.MqttNet\Axl.Base.MqttNet.csproj" />
+    <ProjectReference Include="..\Axl.Base.Historian.WW\Axl.Base.Historian.WW.csproj" />
+    <ProjectReference Include="..\Axl.Base.Epo\Axl.Base.Epo.csproj" />
+    <ProjectReference Include="..\Axl.Base.Http\Axl.Base.Http.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Costura.Fody" Version="6.2.0">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

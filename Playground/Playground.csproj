@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <RootNamespace>Playground</RootNamespace>
+    <AssemblyName>Playground</AssemblyName>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Axl.Base.Common\Axl.Base.Common.csproj" />
+    <ProjectReference Include="..\Axl.Base.Snmp\Axl.Base.Snmp.csproj" />
+    <ProjectReference Include="..\Axl.Base.Snmp.Strategies\Axl.Base.Snmp.Strategies.csproj" />
+    <ProjectReference Include="..\Axl.Base.IloSnmp\Axl.Base.IloSnmp.csproj" />
+    <ProjectReference Include="..\Axl.Base.Wmi\Axl.Base.Wmi.csproj" />
+    <ProjectReference Include="..\Axl.Base.Icmp\Axl.Base.Icmp.csproj" />
+    <ProjectReference Include="..\Axl.Base.MqttNet\Axl.Base.MqttNet.csproj" />
+    <ProjectReference Include="..\Axl.Base.Historian.WW\Axl.Base.Historian.WW.csproj" />
+    <ProjectReference Include="..\Axl.Base.Epo\Axl.Base.Epo.csproj" />
+  </ItemGroup>
+
+</Project>

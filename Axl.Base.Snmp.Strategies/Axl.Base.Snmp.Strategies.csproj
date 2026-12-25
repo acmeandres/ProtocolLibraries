@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net45;net40</TargetFrameworks>
+    <RootNamespace>Axl.Base.Snmp.Strategies</RootNamespace>
+    <AssemblyName>Axl.Base.Snmp.Strategies</AssemblyName>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageId>Axl.Base.Snmp.Strategies</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Axl</Authors>
+    <Description>Extensible SNMP data acquisition engine and Strategy pattern framework for declarative OID mapping, dynamic fallbacks, and multi-vendor telemetry.</Description>
+    <PackageOutputPath>c:\Users\Axl\Desktop\Projects\LocalNugetFeed</PackageOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Axl.Base.Common\Axl.Base.Common.csproj" />
+    <ProjectReference Include="..\Axl.Base.Snmp\Axl.Base.Snmp.csproj" />
+  </ItemGroup>
+
+</Project>

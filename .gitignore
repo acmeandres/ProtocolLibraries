@@ -1,0 +1,13 @@
+# Agent / local guidelines
+.agent/
+
+# .NET / Visual Studio build outputs
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.snupkg
